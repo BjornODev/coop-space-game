@@ -151,6 +151,7 @@ frame = 1
 [node name="PumpAnimator" type="AnimationPlayer" parent="." unique_id=1437028208]
 libraries/ = SubResource("AnimationLibrary_3bdfm")
 autoplay = &"Run_Pump"
+speed_scale = 5.0
 
 [node name="AlarmAnimator" type="AnimationPlayer" parent="." unique_id=14400166]
 libraries/ = SubResource("AnimationLibrary_262cx")

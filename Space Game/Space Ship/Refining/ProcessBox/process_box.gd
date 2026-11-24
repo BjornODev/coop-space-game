@@ -3,7 +3,7 @@ extends Node2D
 var unrefined_ore_queue : Array = []
 @onready var pump_terminals: Node2D = $PumpTerminals
 
-@onready var processing_rect: ColorRect = $ProcessingRect
+@onready var saw_animations: AnimationPlayer = $SawAnimations
 @onready var tick_label: Label = $TickLabel
 
 signal ore_refined(amount : int)
@@ -90,11 +90,10 @@ func _process(delta: float) -> void:
 
 func assign_processing_rect_color() -> void:
 	if not unrefined_ore_queue:
-		processing_rect.color = Color("yellow")
+		saw_animations.play("Idle")
 	elif overclock_boost < 0:
-		processing_rect.color = Color("red")
+		saw_animations.play("Destroying")
 	elif overclock_boost == 0:
-		processing_rect.color = Color("orange")
+		saw_animations.play("RESET")
 	else:
-		processing_rect.color = Color("green")
-	
+		saw_animations.play("Running")
