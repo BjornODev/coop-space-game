@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cscfggtdkulwh"]
 
+[ext_resource type="Texture2D" uid="uid://ct1l8tanm2frx" path="res://Space Game/Assets/Placeholder_Terminal.png" id="1_vfliu"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6sd0t"]
 size = Vector2(71.5, 72)
 
@@ -12,6 +14,7 @@ position = Vector2(-1.3369446, 0.16189575)
 shape = SubResource("RectangleShape2D_6sd0t")
 
 [node name="Standin" type="ColorRect" parent="." unique_id=1994593901]
+visible = false
 offset_left = -41.336945
 offset_top = -34.838104
 offset_right = 37.663055
@@ -25,3 +28,8 @@ offset_top = 0.83810425
 offset_right = 77.336945
 offset_bottom = 74.838104
 autowrap_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=726341647]
+texture_filter = 1
+scale = Vector2(5, 5)
+texture = ExtResource("1_vfliu")

@@ -3,7 +3,8 @@ extends Node2D
 @onready var input_terminal: Interactable = $InputTerminal
 @onready var output_terminal: Interactable = $OutputTerminal
 @onready var process_box: Node2D = $ProcessBox
-@onready var ore_label: Label = $OreLabel
+@onready var ore_label: Label = $OutputTerminal/OreLabel
+@onready var fill_bar: TextureProgressBar = $OutputTerminal/FillBar
 @onready var item_spawn_area: Node2D = $ItemSpawnArea
 
 var refined_ore : int = 0
@@ -40,3 +41,4 @@ func add_filled_capsule(player : Player) -> void:
 func ore_refined(amount: int) -> void:
 	refined_ore += amount
 	ore_label.text = "Ore Refined: " + str(refined_ore)
+	fill_bar.value = refined_ore

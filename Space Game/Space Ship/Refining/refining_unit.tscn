@@ -4,9 +4,144 @@
 [ext_resource type="PackedScene" uid="uid://cscfggtdkulwh" path="res://Space Game/Space Ship/TerminalPorts/terminal_port.tscn" id="2_6sd0t"]
 [ext_resource type="Script" uid="uid://cdgfx3gba43j6" path="res://Space Game/Space Ship/Refining/input_terminal.gd" id="2_i2xyw"]
 [ext_resource type="Script" uid="uid://fg6vjbovyeco" path="res://Space Game/Space Ship/Refining/output_terminal.gd" id="3_i2xyw"]
+[ext_resource type="Texture2D" uid="uid://kcrax2cxvyjt" path="res://Space Game/Assets/Input_SAW.png" id="4_pu57j"]
 [ext_resource type="Script" uid="uid://cpa77tdcwion6" path="res://Space Game/Space Ship/Refining/ProcessBox/process_box.gd" id="5_y8noc"]
+[ext_resource type="Texture2D" uid="uid://cxxjyog3b8y50" path="res://Space Game/Assets/Fuel_Canister_Filler1.png" id="6_6rjwf"]
 [ext_resource type="Script" uid="uid://bmusi4ygg3iii" path="res://Space Game/Space Ship/Refining/pump_terminal.gd" id="6_craf7"]
+[ext_resource type="PackedScene" uid="uid://cald5147gooyi" path="res://Space Game/Space Ship/Refining/ProcessBox/pump_terminal.tscn" id="6_d12rs"]
+[ext_resource type="Texture2D" uid="uid://fv2r6wrcivd5" path="res://Space Game/Assets/Fuel_Canister_Filler2.png" id="7_ct1sw"]
 [ext_resource type="PackedScene" uid="uid://dqkxdgn3uvi5p" path="res://Space Game/Space Ship/TerminalPorts/item_spawn_area.tscn" id="7_fkjaj"]
+[ext_resource type="Texture2D" uid="uid://l7nmjowi4u2l" path="res://Space Game/Assets/Fuel_Canister_Filler3.png" id="8_n4ig3"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dye4d"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 5.0
+scale_max = 10.0
+color = Color(0.6745098, 0.19607843, 0.19607843, 1)
+
+[sub_resource type="Animation" id="Animation_6rjwf"]
+resource_name = "Destroying"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../InputTerminal/SawRunning:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../InputTerminal/SawRunning/GPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_jvlgv"]
+resource_name = "Idle"
+loop_mode = 1
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../InputTerminal/SawRunning:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../InputTerminal/SawRunning/GPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_4ocsh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../InputTerminal/SawRunning:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../InputTerminal/SawRunning/GPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_pu57j"]
+resource_name = "Running"
+loop_mode = 1
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../InputTerminal/SawRunning:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../InputTerminal/SawRunning/GPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6rjwf"]
+_data = {
+&"Destroying": SubResource("Animation_6rjwf"),
+&"Idle": SubResource("Animation_jvlgv"),
+&"RESET": SubResource("Animation_4ocsh"),
+&"Running": SubResource("Animation_pu57j")
+}
 
 [node name="RefiningUnit" type="Node2D" unique_id=2077531568]
 script = ExtResource("1_0yy76")
@@ -16,39 +151,59 @@ position = Vector2(-102, -41)
 script = ExtResource("2_i2xyw")
 text = "Refining Input"
 
+[node name="SawRunning" type="Sprite2D" parent="InputTerminal" unique_id=2010881949]
+texture_filter = 1
+scale = Vector2(5.154, 5.154)
+texture = ExtResource("4_pu57j")
+hframes = 4
+frame = 1
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="InputTerminal/SawRunning" unique_id=225842986]
+emitting = false
+lifetime = 0.25
+process_material = SubResource("ParticleProcessMaterial_dye4d")
+
 [node name="OutputTerminal" parent="." unique_id=195629935 instance=ExtResource("2_6sd0t")]
 position = Vector2(174, -41)
 script = ExtResource("3_i2xyw")
 text = "Capsule Filling Output"
+
+[node name="OreLabel" type="Label" parent="OutputTerminal" unique_id=378640836]
+offset_left = -54.0
+offset_top = -58.0
+offset_right = 56.0
+offset_bottom = -35.0
+text = "Ore Refined: 0"
+
+[node name="FillBar" type="TextureProgressBar" parent="OutputTerminal" unique_id=133881482]
+z_index = 1
+texture_filter = 1
+offset_left = -42.0
+offset_top = -39.0
+offset_right = -2.0
+offset_bottom = 1.0
+scale = Vector2(5, 5)
+fill_mode = 3
+texture_under = ExtResource("6_6rjwf")
+texture_over = ExtResource("7_ct1sw")
+texture_progress = ExtResource("8_n4ig3")
 
 [node name="ProcessBox" type="Node2D" parent="." unique_id=1562274119]
 script = ExtResource("5_y8noc")
 
 [node name="PumpTerminals" type="Node2D" parent="ProcessBox" unique_id=2118834581]
 
-[node name="PumpTerminal" parent="ProcessBox/PumpTerminals" unique_id=1000006399 instance=ExtResource("2_6sd0t")]
-position = Vector2(-15, -167)
+[node name="PumpTerminal" parent="ProcessBox/PumpTerminals" unique_id=108101874 instance=ExtResource("6_d12rs")]
+position = Vector2(-40, -197)
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("6_craf7")
-text = "Pump Terminal"
 
-[node name="Indicator" type="ColorRect" parent="ProcessBox/PumpTerminals/PumpTerminal" unique_id=1219893646]
-offset_left = 22.0
-offset_top = -44.0
-offset_right = 33.0
-offset_bottom = -25.0
-color = Color(0, 1, 0, 1)
-
-[node name="PumpTerminal2" parent="ProcessBox/PumpTerminals" unique_id=1542701618 instance=ExtResource("2_6sd0t")]
-position = Vector2(85, -166)
+[node name="PumpTerminal2" parent="ProcessBox/PumpTerminals" unique_id=644435948 instance=ExtResource("6_d12rs")]
+position = Vector2(108, -197)
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("6_craf7")
-text = "Pump Terminal"
-
-[node name="Indicator" type="ColorRect" parent="ProcessBox/PumpTerminals/PumpTerminal2" unique_id=824966632]
-offset_left = 22.0
-offset_top = -44.0
-offset_right = 33.0
-offset_bottom = -25.0
-color = Color(0, 1, 0, 1)
 
 [node name="TickLabel" type="Label" parent="ProcessBox" unique_id=582462908]
 offset_left = -170.0
@@ -58,18 +213,17 @@ offset_bottom = -81.0
 text = "Refinement: 0%"
 
 [node name="ProcessingRect" type="ColorRect" parent="ProcessBox" unique_id=2092344985]
+visible = false
 offset_left = -152.0
 offset_top = -20.0
 offset_right = -135.0
 offset_bottom = -8.0
 color = Color(1, 1, 0, 1)
 
-[node name="OreLabel" type="Label" parent="." unique_id=378640836]
-offset_left = 120.0
-offset_top = -99.0
-offset_right = 230.0
-offset_bottom = -76.0
-text = "Ore Refined: 0"
+[node name="SawAnimations" type="AnimationPlayer" parent="ProcessBox" unique_id=1455514926]
+libraries/ = SubResource("AnimationLibrary_6rjwf")
+autoplay = &"Idle"
+speed_scale = 5.0
 
 [node name="ItemSpawnArea" parent="." unique_id=868976861 instance=ExtResource("7_fkjaj")]
 position = Vector2(-381, -177)

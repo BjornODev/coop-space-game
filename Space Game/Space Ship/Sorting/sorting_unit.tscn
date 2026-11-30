@@ -4,6 +4,68 @@
 [ext_resource type="Script" uid="uid://b1qy5y50vms6g" path="res://Space Game/Space Ship/Sorting/control_terminal.gd" id="1_fivan"]
 [ext_resource type="PackedScene" uid="uid://cscfggtdkulwh" path="res://Space Game/Space Ship/TerminalPorts/terminal_port.tscn" id="1_l7uvv"]
 [ext_resource type="PackedScene" uid="uid://dgag7i6i8viib" path="res://Space Game/Space Ship/Sorting/sorting_minigame.tscn" id="3_tsvf1"]
+[ext_resource type="Texture2D" uid="uid://bdl6mmu5e5h14" path="res://Space Game/Assets/Collection_Terminal.png" id="4_083ed"]
+
+[sub_resource type="Animation" id="Animation_l5fbd"]
+resource_name = "Idle"
+length = 4.0
+loop_mode = 1
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2, 2, 2),
+"points": PackedFloat32Array(3.5, -0.25, 0, 0.25, 0, 1.5, -0.16666667, 0.125, 0.16666667, -0.125, 2, -0.33333334, 0.5833334, 0, 0, 3.4, -0.16666667, 0.8333334, 0, 0, 1.5, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 1, 2, 3, 3.5)
+}
+
+[sub_resource type="Animation" id="Animation_ygfel"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(3.5, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_njdl2"]
+_data = {
+&"Idle": SubResource("Animation_l5fbd"),
+&"RESET": SubResource("Animation_ygfel")
+}
 
 [node name="SortingUnit" type="Node2D" unique_id=1887064452]
 script = ExtResource("1_2r6g1")
@@ -13,6 +75,18 @@ script = ExtResource("1_fivan")
 text = "Control Panel"
 zoom_multiplier = 10.0
 focus_offset = Vector2(0, -75)
+
+[node name="CollectionTerminal" type="Sprite2D" parent="ControlTerminal" unique_id=1999457701]
+texture_filter = 1
+position = Vector2(-0.9999999, 0.99999994)
+scale = Vector2(5, 5)
+texture = ExtResource("4_083ed")
+hframes = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ControlTerminal/CollectionTerminal" unique_id=793725712]
+libraries/ = SubResource("AnimationLibrary_njdl2")
+autoplay = &"Idle"
+speed_scale = 3.5
 
 [node name="Interface" type="ColorRect" parent="." unique_id=2084375282]
 offset_left = -40.0
