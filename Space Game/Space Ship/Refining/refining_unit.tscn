@@ -6,9 +6,12 @@
 [ext_resource type="Script" uid="uid://fg6vjbovyeco" path="res://Space Game/Space Ship/Refining/output_terminal.gd" id="3_i2xyw"]
 [ext_resource type="Texture2D" uid="uid://kcrax2cxvyjt" path="res://Space Game/Assets/Input_SAW.png" id="4_pu57j"]
 [ext_resource type="Script" uid="uid://cpa77tdcwion6" path="res://Space Game/Space Ship/Refining/ProcessBox/process_box.gd" id="5_y8noc"]
+[ext_resource type="Texture2D" uid="uid://cxxjyog3b8y50" path="res://Space Game/Assets/Fuel_Canister_Filler1.png" id="6_6rjwf"]
 [ext_resource type="Script" uid="uid://bmusi4ygg3iii" path="res://Space Game/Space Ship/Refining/pump_terminal.gd" id="6_craf7"]
 [ext_resource type="PackedScene" uid="uid://cald5147gooyi" path="res://Space Game/Space Ship/Refining/ProcessBox/pump_terminal.tscn" id="6_d12rs"]
+[ext_resource type="Texture2D" uid="uid://fv2r6wrcivd5" path="res://Space Game/Assets/Fuel_Canister_Filler2.png" id="7_ct1sw"]
 [ext_resource type="PackedScene" uid="uid://dqkxdgn3uvi5p" path="res://Space Game/Space Ship/TerminalPorts/item_spawn_area.tscn" id="7_fkjaj"]
+[ext_resource type="Texture2D" uid="uid://l7nmjowi4u2l" path="res://Space Game/Assets/Fuel_Canister_Filler3.png" id="8_n4ig3"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dye4d"]
 particle_flag_disable_z = true
@@ -165,6 +168,26 @@ position = Vector2(174, -41)
 script = ExtResource("3_i2xyw")
 text = "Capsule Filling Output"
 
+[node name="OreLabel" type="Label" parent="OutputTerminal" unique_id=378640836]
+offset_left = -54.0
+offset_top = -58.0
+offset_right = 56.0
+offset_bottom = -35.0
+text = "Ore Refined: 0"
+
+[node name="FillBar" type="TextureProgressBar" parent="OutputTerminal" unique_id=133881482]
+z_index = 1
+texture_filter = 1
+offset_left = -42.0
+offset_top = -39.0
+offset_right = -2.0
+offset_bottom = 1.0
+scale = Vector2(5, 5)
+fill_mode = 3
+texture_under = ExtResource("6_6rjwf")
+texture_over = ExtResource("7_ct1sw")
+texture_progress = ExtResource("8_n4ig3")
+
 [node name="ProcessBox" type="Node2D" parent="." unique_id=1562274119]
 script = ExtResource("5_y8noc")
 
@@ -201,13 +224,6 @@ color = Color(1, 1, 0, 1)
 libraries/ = SubResource("AnimationLibrary_6rjwf")
 autoplay = &"Idle"
 speed_scale = 5.0
-
-[node name="OreLabel" type="Label" parent="." unique_id=378640836]
-offset_left = 120.0
-offset_top = -99.0
-offset_right = 230.0
-offset_bottom = -76.0
-text = "Ore Refined: 0"
 
 [node name="ItemSpawnArea" parent="." unique_id=868976861 instance=ExtResource("7_fkjaj")]
 position = Vector2(-381, -177)

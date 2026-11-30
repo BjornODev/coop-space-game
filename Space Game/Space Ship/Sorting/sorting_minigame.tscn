@@ -6,10 +6,141 @@
 [ext_resource type="Script" uid="uid://n2q1mkg34xf" path="res://Space Game/Space Ship/Sorting/suction_tube.gd" id="2_mxewk"]
 [ext_resource type="PackedScene" uid="uid://durqu13e1ise5" path="res://Space Game/Space Ship/Tilemap/tile_map.tscn" id="2_wp1jq"]
 [ext_resource type="Script" uid="uid://hh7hg3p2a17i" path="res://Space Game/Space Ship/Sorting/Grabber/scan_area.gd" id="4_j7otn"]
+[ext_resource type="Texture2D" uid="uid://dnljcuqa7qb8m" path="res://Space Game/Assets/Collection_Save.png" id="5_8t603"]
+[ext_resource type="Texture2D" uid="uid://br7txu0jrtehy" path="res://Space Game/Assets/Collection_Trash.png" id="5_u7bdc"]
 [ext_resource type="PackedScene" uid="uid://dqkxdgn3uvi5p" path="res://Space Game/Space Ship/TerminalPorts/item_spawn_area.tscn" id="6_s3fpo"]
 [ext_resource type="Script" uid="uid://08hgfpacwsxv" path="res://Space Game/Space Ship/Sorting/instructions.gd" id="6_v5lba"]
 [ext_resource type="PackedScene" path="res://Space Game/Space Ship/Bridge/Screens/button_prompt.tscn" id="6_wp1jq"]
 [ext_resource type="Script" uid="uid://oo325n4ualri" path="res://Space Game/Space Ship/Sorting/sorter_wall_push.gd" id="7_wallpush"]
+
+[sub_resource type="Animation" id="Animation_udeu5"]
+resource_name = "Idle"
+length = 0.53333336
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SuctionSave:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_4574a"]
+resource_name = "Open"
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SuctionSave:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 0]
+}
+
+[sub_resource type="Animation" id="Animation_b32eh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SuctionSave:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4574a"]
+_data = {
+&"Idle": SubResource("Animation_udeu5"),
+&"Open": SubResource("Animation_4574a"),
+&"RESET": SubResource("Animation_b32eh")
+}
+
+[sub_resource type="Animation" id="Animation_u7bdc"]
+resource_name = "Cracked"
+length = 0.5
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_8t603"]
+resource_name = "Idle"
+length = 0.5
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_yaso4"]
+resource_name = "Open"
+length = 0.5
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 0]
+}
+
+[sub_resource type="Animation" id="Animation_x0wio"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x0wio"]
+_data = {
+&"Cracked": SubResource("Animation_u7bdc"),
+&"Idle": SubResource("Animation_8t603"),
+&"Open": SubResource("Animation_yaso4"),
+&"RESET": SubResource("Animation_x0wio")
+}
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k2tvh"]
 radius = 24.0
@@ -27,11 +158,36 @@ collision_mask = 4
 script = ExtResource("2_mxewk")
 text = "Suction to Refining"
 
+[node name="SuctionSave" type="Sprite2D" parent="SuctionToRefining" unique_id=1508139612]
+z_index = 1
+texture_filter = 1
+position = Vector2(-2, 2)
+scale = Vector2(4.5, 4.5)
+texture = ExtResource("5_8t603")
+hframes = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SuctionToRefining" unique_id=492088831]
+libraries/ = SubResource("AnimationLibrary_4574a")
+autoplay = &"Idle"
+
 [node name="SuctionTrash" parent="." unique_id=296812749 instance=ExtResource("1_mxewk")]
 position = Vector2(610, 226)
 collision_mask = 4
 script = ExtResource("2_mxewk")
 text = "Suction for Trash"
+
+[node name="SuctionTrash" type="Sprite2D" parent="SuctionTrash" unique_id=1496088423]
+z_index = 1
+texture_filter = 1
+scale = Vector2(4.5, 4.5)
+texture = ExtResource("5_u7bdc")
+hframes = 3
+frame = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SuctionTrash" unique_id=1188835796]
+root_node = NodePath("../SuctionTrash")
+libraries/ = SubResource("AnimationLibrary_x0wio")
+autoplay = &"Idle"
 
 [node name="Sizing" type="ColorRect" parent="." unique_id=451583986]
 offset_right = 648.0
