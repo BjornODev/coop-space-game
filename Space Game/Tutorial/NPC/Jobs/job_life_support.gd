@@ -1,5 +1,5 @@
-## Engineer job: swaps out a clogged life support filter. Takes the dirty one out, puts it in the cleaning station,
-## then installs the cleanest spare filter it can find.
+## Engineer job: swaps a clogged life support filter for a clean spare, then puts the dirty one in the cleaning
+## station.
 class_name JobLifeSupport extends NpcJob
 
 func get_station_position() -> Vector2:
@@ -23,7 +23,8 @@ func run(npc: Npc) -> void:
 func demo(npc: Npc) -> bool:
 	return await swap_filter(npc)
 
-## Does whatever is left of a filter swap. Returns true once a clean filter is installed.
+## Does whatever is left of a filter swap: brings a clean spare, swaps it for the clogged one (or installs it
+## in an empty slot), then puts the dirty filter in the cleaning station. Returns true once a clean filter is in.
 func swap_filter(npc: Npc) -> bool:
 	var unit: LifeSupportUnit = tutorial.life_support
 	var slot: FilterSlot = unit.get_filter_slot()
@@ -33,23 +34,25 @@ func swap_filter(npc: Npc) -> bool:
 			return false
 	elif not npc.is_holding_nothing() and not npc.is_holding(ShipItems.STATUS_FILTER):
 		npc.drop_held()
-	if slot.has_filter and unit.get_installed_dirtiness() >= unit.dirty_threshold and npc.is_holding_nothing():
-		if not await npc.use_and_wait(slot, tutorial.crew_station_timeout):
-			return false
-		if not npc.is_holding(ShipItems.STATUS_FILTER):
-			return false
-		if not await npc.use_and_wait(tutorial.filter_cleaner.input_terminal, tutorial.crew_station_timeout):
-			return false
-	if slot.has_filter:
-		return unit.get_installed_dirtiness() < unit.dirty_threshold
+	var needs_filter: bool = not slot.has_filter or unit.get_installed_dirtiness() >= unit.dirty_threshold
+	if not needs_filter:
+		return true
 	if not npc.is_holding(ShipItems.STATUS_FILTER):
 		var spare: PhysicsItem = _find_clean_filter(npc)
 		if spare == null:
+			# no clean spare: take the clogged filter out and clean it, so the cleaner makes one
+			if slot.has_filter and npc.is_holding_nothing() and await npc.use_and_wait(slot, tutorial.crew_station_timeout):
+				await npc.use_and_wait(tutorial.filter_cleaner.input_terminal, tutorial.crew_station_timeout)
 			return false
 		tutorial.claim(spare, npc)
 		if not await npc.pick_up(spare):
 			return false
-	return await npc.use_and_wait(slot, tutorial.crew_station_timeout) and slot.has_filter
+	if not await npc.use_and_wait(slot, tutorial.crew_station_timeout):
+		return false
+	# after a swap the clogged filter is in hand
+	if npc.is_holding(ShipItems.STATUS_FILTER) and not _is_clean(npc.get_held_item()):
+		await npc.use_and_wait(tutorial.filter_cleaner.input_terminal, tutorial.crew_station_timeout)
+	return slot.has_filter and unit.get_installed_dirtiness() < unit.dirty_threshold
 
 func _find_clean_filter(npc: Npc) -> PhysicsItem:
 	var best: PhysicsItem = null

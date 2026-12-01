@@ -21,9 +21,9 @@ func _process(_delta: float) -> void:
 		canister.visible = false
 		return
 	
-	if capsule["fuel_left"]:
-		canister.frame = ceili(capsule["fuel_left"]/100.0*14.0)
-		canister.visible = true
+	# an empty canister is still in the slot, so it shows too (frame 0 is the empty sprite)
+	canister.frame = ceili(capsule["fuel_left"]/100.0*14.0)
+	canister.visible = true
 
 func give_player_capsule(player : Player) -> void:
 	capsule["Item"]["Purity"] = capsule["fuel_left"]

@@ -123,18 +123,19 @@
 			"call": ["Please visit Life Support, where Engineer Ines keeps the air breathable. Breathing is a company benefit."],
 			"explain": [
 				"This is life support. The filter clogs up over time, and when it's fully clogged the air goes bad.",
-				"To swap it: take the clogged filter out, put a clean one in, and drop the dirty one in the cleaning station.",
+				"To swap it: grab a clean filter, use the slot while carrying it, and it trades places with the clogged one. Then drop the dirty one in the cleaning station.",
+				"With empty hands, using the slot just takes the filter out.",
 				"Clean spares live in storage, and the cleaning station spits out clean filters too. Let me show you."
 			],
-			"demo": ["Dirty out, clean in, dirty filter into the cleaner. That's the whole job."],
+			"demo": ["Clean in, dirty out, dirty filter into the cleaner. That's the whole job."],
 			"clog": ["And there it goes again. Clogged solid. This one's yours."],
-			"ask": ["Take out the clogged filter, install a clean filter from storage, and put the dirty one in the cleaning station."],
+			"ask": ["Swap the clogged filter for a clean one from storage, and put the dirty one in the cleaning station."],
 			"actions": {
-				"remove_clogged": "Take out the clogged filter",
+				"remove_clogged": "Take out the clogged filter (or swap it)",
 				"install_clean": "Install a clean filter",
 				"clean_dirty": "Put the dirty filter in the cleaning station"
 			},
-			"remind": ["The filter's still waiting. Clean spares are on the filter shelf in storage."],
+			"remind": ["The filter's still waiting. Grab a clean spare from the filter shelf in storage and use the slot with it to swap."],
 			"handoff": ["Air smells better already. Life support is yours."]
 		},
 		"refinery": {
