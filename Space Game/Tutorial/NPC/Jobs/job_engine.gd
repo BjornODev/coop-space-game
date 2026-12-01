@@ -1,5 +1,5 @@
-## Engineer job: keeps the engine fed. Takes out a canister that is nearly empty, sets it down, and loads the
-## fullest loose canister in its place, or loads an empty slot.
+## Engineer job: keeps the engine fed. Swaps a nearly empty canister for the fullest loose one, or loads an
+## empty slot.
 class_name JobEngine extends NpcJob
 
 func get_station_position() -> Vector2:
@@ -32,22 +32,11 @@ func demo(npc: Npc) -> bool:
 		return false
 	return await npc.use_and_wait(slot, tutorial.crew_station_timeout) and slot.activated
 
-## Takes the canister out of slot if there is one, sets it down, and loads the fullest loose canister.
-## Returns true once a canister with fuel is in the slot.
+## Brings the fullest loose canister to slot. A slot that already has a canister swaps it for the one carried,
+## and the used canister is set down by the engine. Returns true once a canister with fuel is in the slot.
 func swap(npc: Npc, slot: Interactable) -> bool:
 	if not npc.is_holding_nothing() and not _is_filled(npc.get_held_item()):
 		npc.drop_held()
-	if slot.activated:
-		var held: PhysicsItem = npc.drop_held()
-		if held != null:
-			tutorial.claim(held, npc)
-		if not await npc.use_and_wait(slot, tutorial.crew_station_timeout):
-			return false
-		var used: PhysicsItem = npc.drop_held()
-		if used != null:
-			tutorial.claim(used, null)
-		if held != null and is_instance_valid(held) and not await npc.pick_up(held):
-			return false
 	if npc.is_holding_nothing():
 		var filled: PhysicsItem = _find_filled(npc)
 		if filled == null:
@@ -55,7 +44,13 @@ func swap(npc: Npc, slot: Interactable) -> bool:
 		tutorial.claim(filled, npc)
 		if not await npc.pick_up(filled):
 			return false
-	return await npc.use_and_wait(slot, tutorial.crew_station_timeout) and slot.activated
+	if not await npc.use_and_wait(slot, tutorial.crew_station_timeout):
+		return false
+	# after a swap the used canister is in hand
+	var used: PhysicsItem = npc.drop_held()
+	if used != null:
+		tutorial.claim(used, null)
+	return slot.activated and _is_filled(slot.get_parent().capsule["Item"])
 
 ## The slot to swap: an empty one first, then the one with the least fuel, if it is below the swap level.
 func find_slot_to_service() -> Interactable:

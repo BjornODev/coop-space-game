@@ -201,16 +201,17 @@
 			"explain": [
 				"This is the engine. It burns fuel from the canisters in these four slots whenever the pilot boosts.",
 				"When a canister runs dry, take it out and send it to Capsule Filling. Then load a filled one.",
+				"Or save a trip: use a slot while carrying a filled canister and it swaps them. You walk away with the empty one.",
 				"Here's how."
 			],
 			"demo": ["Out it comes, and back in it goes. Do the same with a full one."],
 			"waiting": ["No filled canisters around. Fill one at Capsule Filling first."],
-			"ask": ["Your turn. Take a used canister out of the engine, and load a filled one."],
+			"ask": ["Your turn. Take a used canister out of the engine and load a filled one, or just swap them in one go."],
 			"actions": {
-				"remove_used": "Take a used canister out of the engine",
+				"remove_used": "Take a used canister out of the engine (or swap it)",
 				"load_filled": "Load a filled canister into the engine"
 			},
-			"remind": ["Use an engine slot empty handed to take a canister out, or holding a filled one to load it."],
+			"remind": ["Use an engine slot empty handed to take a canister out. Holding a filled one loads it, or swaps it for the one inside."],
 			"handoff": ["The engine's yours. Keep it fed."]
 		},
 		"comms": {

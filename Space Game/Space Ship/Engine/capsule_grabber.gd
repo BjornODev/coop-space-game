@@ -19,12 +19,19 @@ func _on_interaction_started(player: Player) -> void:
 			capsule_added.emit(item)
 			activated = true
 	else:
-		if player.item_manager.item_being_held:
+		if not player.item_manager.item_being_held:
+			capsule_grabbed.emit(player)
+			activated = false
 			return
-		
-		capsule_grabbed.emit(player)
-		activated = false
 
-## Hint shown over this object when a player can use it: take the canister out, or put one in.
+		# holding a canister swaps it with the one in the slot
+		var held : Dictionary = player.item_manager.remove_held_item(status)
+		if not held:
+			return # holding something that isn't a canister
+		# hand over the old canister first, while the slot still has it, then load the new one
+		capsule_grabbed.emit(player)
+		capsule_added.emit(held)
+
+## Hint shown over this object when a player can use it: take or swap the canister, or put one in.
 func _get_default_prompt_text() -> String:
-	return "Take canister" if activated else "Insert canister"
+	return "Take or swap canister" if activated else "Insert canister"
