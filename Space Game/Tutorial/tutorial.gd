@@ -894,9 +894,6 @@ func _spawn_crew() -> void:
 		add_child(npc)
 		npc.global_position = _nav.get_cell_center(_nav.get_nearest_floor_cell(_nav.get_cell(spawns[id])))
 		npc.setup(self, first_crew_player_number + i, _nav, _dialogue.get_crew_title(id))
-		for player: Player in _players:
-			player.add_collision_exception_with(npc)
-			npc.add_collision_exception_with(player)
 		_crew[id] = npc
 	var pilot: Npc = _crew["pilot"]
 	pilot.add_job(JobScanner.new(self, &"scanner"))
@@ -1034,6 +1031,10 @@ func _crew_say(npc: Npc, lines: Array[String]) -> void:
 		if not is_instance_valid(npc) or _say_serials.get(npc, 0) != serial:
 			return
 	npc.hide_line()
+
+## The players taking the tutorial.
+func get_players() -> Array[Player]:
+	return _players
 
 ## Shows a crew member's line in a speech bubble on every player's screen.
 func show_crew_line(npc: Npc, crew_title: String, text: String, tint: Color) -> void:

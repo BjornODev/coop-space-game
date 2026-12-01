@@ -4,5 +4,5 @@
 [ext_resource type="Script" path="res://Space Game/Tutorial/NPC/npc.gd" id="2_npc"]
 
 [node name="Npc" instance=ExtResource("1_player")]
-collision_mask = 1
+collision_mask = 3
 script = ExtResource("2_npc")

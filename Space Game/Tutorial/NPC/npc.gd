@@ -35,6 +35,15 @@ signal left_ship(npc: Npc)
 ## A followed node that moves this many pixels gets a fresh path.
 @export var follow_repath_distance: float = 64.0
 
+@export_group("Bumping")
+## A crew member blocked by someone while walking steers this much to the side to get around them.
+@export_range(0.0, 1.0) var sidestep_strength: float = 0.8
+## Seconds someone can stay pressed against this crew member before the two pass through each other, so the
+## crew never traps anyone.
+@export var pass_through_time: float = 0.7
+## Once passing through, the two become solid again when this many pixels apart.
+@export var pass_through_clear_distance: float = 90.0
+
 @export_group("Buttons")
 ## Seconds a tapped button stays held, long enough for every station to see it.
 @export var tap_hold_time: float = 0.12
@@ -77,6 +86,12 @@ var _current_job: NpcJob = null
 var _scripted: bool = false
 var _brain_running: bool = false
 var _blown_out: bool = false
+## Seconds each body has been pressed against this crew member.
+var _push_times: Dictionary[PhysicsBody2D, float] = {}
+## Bodies this crew member currently passes through.
+var _passing: Array[PhysicsBody2D] = []
+## The body blocking the walk this frame, if any.
+var _blocker: PhysicsBody2D = null
 var _blowout_target: Vector2 = Vector2.ZERO
 var _blowout_outward: Vector2 = Vector2.UP
 var _blowout_flung: bool = false
@@ -138,6 +153,7 @@ func _physics_process(delta: float) -> void:
 	if _blown_out:
 		_blowout_process(delta)
 		return
+	_update_bumping(delta)
 	if current_interaction == null:
 		_update_walk(delta)
 	ticked.emit(delta)
@@ -403,10 +419,23 @@ func _update_walk(delta: float) -> void:
 	var strength: float = 1.0
 	if _path_index == _path.size() - 1:
 		strength = clampf(offset.length() / slow_down_distance, min_stick, 1.0)
-	controller.set_stick(offset.normalized() * strength if offset.length() > 1.0 else Vector2.ZERO)
+	var stick: Vector2 = offset.normalized() * strength if offset.length() > 1.0 else Vector2.ZERO
+	if _blocker != null and stick != Vector2.ZERO:
+		# step around whoever is in the way, always passing on the same side so two crew don't mirror each other
+		var away: Vector2 = global_position - _blocker.global_position
+		var side: Vector2 = stick.orthogonal()
+		if side.dot(away) < 0.0:
+			side = -side
+		stick = (stick + side * sidestep_strength).normalized() * strength
+	controller.set_stick(stick)
 	_check_stuck(delta)
 
 func _check_stuck(delta: float) -> void:
+	if _blocker != null:
+		# blocked by someone, not by the ship: the path is fine, so wait instead of giving up
+		_stuck_timer = 0.0
+		_stuck_from = global_position
+		return
 	_stuck_timer += delta
 	if _stuck_timer < stuck_time:
 		return
@@ -421,6 +450,41 @@ func _check_stuck(delta: float) -> void:
 		_stuck_count = 0
 	_stuck_timer = 0.0
 	_stuck_from = global_position
+
+## Tracks who is pressed against this crew member, from both sides of the contact. Anyone pressed for
+## pass_through_time can pass through until they are apart again.
+func _update_bumping(delta: float) -> void:
+	_blocker = null
+	var touching: Array[PhysicsBody2D] = []
+	for i: int in get_slide_collision_count():
+		var body: PhysicsBody2D = get_slide_collision(i).get_collider() as PhysicsBody2D
+		if body is Player and not touching.has(body):
+			touching.append(body)
+			_blocker = body
+	if tutorial != null:
+		for player: Player in tutorial.get_players():
+			if not is_instance_valid(player) or touching.has(player):
+				continue
+			for i: int in player.get_slide_collision_count():
+				if player.get_slide_collision(i).get_collider() == self:
+					touching.append(player)
+					break
+	for body: PhysicsBody2D in _push_times.keys():
+		if not touching.has(body):
+			_push_times.erase(body)
+	for body: PhysicsBody2D in touching:
+		_push_times[body] = _push_times.get(body, 0.0) + delta
+		if _push_times[body] >= pass_through_time and not _passing.has(body):
+			_passing.append(body)
+			add_collision_exception_with(body)
+			body.add_collision_exception_with(self)
+	for body: PhysicsBody2D in _passing.duplicate():
+		if not is_instance_valid(body):
+			_passing.erase(body)
+		elif body.global_position.distance_to(global_position) > pass_through_clear_distance:
+			_passing.erase(body)
+			remove_collision_exception_with(body)
+			body.remove_collision_exception_with(self)
 
 #endregion
 
