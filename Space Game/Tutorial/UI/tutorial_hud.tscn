@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://Space Game/Tutorial/UI/tutorial_hud.gd" id="1_hud"]
 [ext_resource type="PackedScene" path="res://Space Game/Space Ship/Malfunctions/HUD/alert_arrow.tscn" id="2_arrow"]
 [ext_resource type="Theme" uid="uid://w7mhbu37d037" path="res://Space Game/Space Ship/Bridge/Theme/bridge_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" path="res://Space Game/Tutorial/UI/speech_bubble.tscn" id="4_bubble"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
 content_margin_left = 16.0
@@ -27,18 +28,23 @@ border_width_left = 3
 border_color = Color(0.35, 1, 0.55, 1)
 
 [node name="TutorialHud" type="CanvasLayer"]
+layer = 90
 script = ExtResource("1_hud")
 arrow_scene = ExtResource("2_arrow")
+bubble_scene = ExtResource("4_bubble")
 
 [node name="Root" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 960.0
 offset_bottom = 540.0
+clip_contents = true
 mouse_filter = 2
 theme = ExtResource("3_theme")
 
 [node name="Arrows" type="Node2D" parent="Root"]
+
+[node name="Bubbles" type="Node2D" parent="Root"]
 
 [node name="Banner" type="PanelContainer" parent="Root"]
 visible = false

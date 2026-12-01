@@ -59,7 +59,6 @@ signal left_ship(npc: Npc)
 ## How fast the crew member tumbles while being pulled out, in radians per second.
 @export var blowout_spin_speed: float = 10.0
 
-@onready var speech_bubble: SpeechBubble = $SpeechBubble
 @onready var _collision_shape: CollisionShape2D = $CollisionShape2D
 
 ## The virtual controller. Its PlayerInput is what get_input() returns.
@@ -229,12 +228,14 @@ func _pick_job() -> NpcJob:
 
 #region Talking
 
-## Shows text in the speech bubble until hide_line() or another line.
+## Shows text in a speech bubble over this crew member on every player's screen, until hide_line() or another line.
 func show_line(text: String) -> void:
-	speech_bubble.show_line(title, text, suit_color)
+	if tutorial != null:
+		tutorial.show_crew_line(self, title, text, suit_color)
 
 func hide_line() -> void:
-	speech_bubble.hide_line()
+	if tutorial != null:
+		tutorial.hide_crew_line(self)
 
 #endregion
 

@@ -1035,6 +1035,15 @@ func _crew_say(npc: Npc, lines: Array[String]) -> void:
 			return
 	npc.hide_line()
 
+## Shows a crew member's line in a speech bubble on every player's screen.
+func show_crew_line(npc: Npc, crew_title: String, text: String, tint: Color) -> void:
+	for hud: TutorialHud in _huds:
+		hud.show_bubble(npc, crew_title, text, tint)
+
+func hide_crew_line(npc: Npc) -> void:
+	for hud: TutorialHud in _huds:
+		hud.hide_bubble(npc)
+
 func _get_line_time(line: String) -> float:
 	return line_base_seconds + (line.length() * line_seconds_per_character if scale_lines_by_length else 0.0)
 
