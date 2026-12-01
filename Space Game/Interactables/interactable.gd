@@ -106,7 +106,7 @@ func get_focus_position() -> Vector2:
 func get_player_input() -> PlayerInput:
 	if not is_interacting():
 		return null
-	return CoopInput.get_player(current_player.player_number)
+	return current_player.get_input()
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:

@@ -23,6 +23,9 @@ enum HullSide { FRONT, BACK, LEFT, RIGHT }
 ## Chance that an asteroid hit opens a breach. Lower values make breaches rarer.
 @export_range(0.0, 1.0) var breach_chance: float = 0.3
 
+## While false, asteroid hits never open breaches. The tutorial keeps this off until its scripted hit.
+var hits_open_breaches: bool = true
+
 ## Outward direction on the tilemap for each side of the ship.
 const SIDE_DIRECTIONS: Dictionary[HullSide, Vector2i] = {
 	HullSide.FRONT: Vector2i.UP,
@@ -79,7 +82,15 @@ func open_breach(side: HullSide) -> HullBreach:
 			free_cells.append(cell)
 	if free_cells.is_empty():
 		return null
-	var cell: Vector2i = free_cells.pick_random()
+	return _create_breach(free_cells.pick_random(), side)
+
+## Opens a breach on cell, a hull wall cell facing side, for scripted hits. Returns null if it already has one.
+func open_breach_at(cell: Vector2i, side: HullSide) -> HullBreach:
+	if _breaches.has(cell):
+		return null
+	return _create_breach(cell, side)
+
+func _create_breach(cell: Vector2i, side: HullSide) -> HullBreach:
 	var breach: HullBreach = breach_scene.instantiate() as HullBreach
 	breach.setup(cell, Vector2(SIDE_DIRECTIONS[side]))
 	add_child(breach)
@@ -90,6 +101,8 @@ func open_breach(side: HullSide) -> HullBreach:
 	return breach
 
 func _on_asteroid_hit(asteroid: BridgeAsteroid) -> void:
+	if not hits_open_breaches:
+		return
 	if randf() >= breach_chance:
 		return
 	open_breach(get_hit_side(asteroid))

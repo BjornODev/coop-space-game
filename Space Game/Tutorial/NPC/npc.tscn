@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://btbloowmcl88g" path="res://Space Game/Player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://Space Game/Tutorial/NPC/npc.gd" id="2_npc"]
+[ext_resource type="PackedScene" path="res://Space Game/Tutorial/UI/speech_bubble.tscn" id="3_bubble"]
+
+[node name="Npc" instance=ExtResource("1_player")]
+collision_mask = 1
+script = ExtResource("2_npc")
+
+[node name="SpeechBubble" parent="." instance=ExtResource("3_bubble")]

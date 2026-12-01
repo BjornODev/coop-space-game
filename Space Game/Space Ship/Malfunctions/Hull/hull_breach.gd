@@ -30,6 +30,9 @@ var cell: Vector2i = Vector2i.ZERO
 ## Points from the ship's inside to the outside, through this breach.
 var outward_direction: Vector2 = Vector2.UP
 
+## While false, players are not pulled. Characters the game controls, and loose items, still are.
+var pull_players: bool = true
+
 var _repair_progress: float = 0.0
 
 func _ready() -> void:
@@ -46,6 +49,8 @@ func _physics_process(_delta: float) -> void:
 		var falloff: float = clampf(1.0 - offset.length() / pull_radius, 0.0, 1.0)
 		var direction: Vector2 = offset.normalized()
 		if body is Player:
+			if not pull_players and (body as Player).is_controlled_by_player():
+				continue
 			body.apply_pull(direction * player_pull_strength * falloff)
 		elif body is PhysicsItem:
 			var physics_item: PhysicsItem = body
@@ -70,7 +75,7 @@ func _on_interaction_started(player: Player) -> void:
 	_repair_progress = 0.0
 	_repair_bar.value = 0.0
 	_repair_bar.visible = true
-	_repair_prompt.show_for_actions([CoopInput.get_player(player.player_number).A])
+	_repair_prompt.show_for_actions([player.get_input().A])
 	_repair_prompt.set_active(true)
 
 func _on_interaction_ended(_player: Player) -> void:

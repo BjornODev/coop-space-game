@@ -19,12 +19,17 @@ class_name RouteView extends Control
 @export var cloud_color: Color = Color(0.255, 0.412, 0.882, 0.4)
 @export var planet_a_color: Color = Color(0.0, 1.0, 1.0)
 @export var planet_b_color: Color = Color(1.0, 0.0, 1.0)
+## Color of the waypoint marker, shown while the simulation has a waypoint.
+@export var waypoint_color: Color = Color(0.2, 1.0, 0.4)
+## Waypoint marker size as a fraction of the map's width. It never gets smaller than its real radius on the map.
+@export var waypoint_marker_fraction: float = 0.04
 
 @onready var _route_line: Line2D = $RouteLine
 @onready var _cloud_layer: Control = $Clouds
 @onready var _planet_a: ColorRect = $PlanetA
 @onready var _planet_b: ColorRect = $PlanetB
 @onready var _ship_marker: Polygon2D = $ShipMarker
+@onready var _waypoint_marker: Polygon2D = $WaypointMarker
 
 var _simulation: SpaceSimulation = null
 ## One cloud per cluster, in the same order as SpaceSimulation.get_clusters().
@@ -33,6 +38,8 @@ var _clouds: Array[Control] = []
 func _ready() -> void:
 	_planet_a.color = planet_a_color
 	_planet_b.color = planet_b_color
+	_waypoint_marker.color = waypoint_color
+	_waypoint_marker.visible = false
 
 func _process(_delta: float) -> void:
 	if _simulation == null:
@@ -50,6 +57,12 @@ func _process(_delta: float) -> void:
 		var radius: float = maxf(clusters[i].get_extent() * get_pixels_per_unit(), min_cloud_radius)
 		_clouds[i].position = world_to_map(clusters[i].get_center()) - Vector2.ONE * radius
 		_clouds[i].size = Vector2.ONE * radius * 2.0
+
+	_waypoint_marker.visible = _simulation.has_waypoint()
+	if _waypoint_marker.visible:
+		_waypoint_marker.position = world_to_map(_simulation.get_waypoint_position())
+		var marker_size: float = maxf(size.x * waypoint_marker_fraction, _simulation.get_waypoint_radius() * get_pixels_per_unit() * 2.0)
+		_waypoint_marker.scale = Vector2.ONE * marker_size
 
 	_ship_marker.position = world_to_map(_simulation.ship_position)
 	# the marker's polygon points up, and heading 0 points along +x

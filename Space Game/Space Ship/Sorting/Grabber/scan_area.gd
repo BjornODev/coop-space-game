@@ -1,5 +1,8 @@
 extends Area2D
 
+## Emitted when the scan ring finishes reading an ore's purity.
+signal purity_read(body: PhysicsItem)
+
 const PURITY_LABEL = preload("res://Space Game/Space Ship/Sorting/Grabber/purity_label.tscn")
 
 func _on_body_entered(body: Node2D) -> void:
@@ -17,4 +20,5 @@ func _on_body_entered(body: Node2D) -> void:
 		purity_label.parent_body = body
 		
 		body_exited.connect(purity_label.scanning_area_exited)
+		purity_label.scan_finished.connect(purity_read.emit)
 		

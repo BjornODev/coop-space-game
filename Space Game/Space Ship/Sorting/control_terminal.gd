@@ -8,12 +8,11 @@ func _on_interaction_started(player: Player) -> void:
 	current_player_num = player.player_number
 	player_playing.emit(current_player_num)
 
-func _input(event: InputEvent) -> void:
+# polled instead of read from input events, so virtual controllers (the tutorial crew) can leave too
+func _interaction_process(_player: Player, _delta: float) -> void:
 	if not current_player_num:
 		return
-	
-	var player_action = CoopInput.get_player(current_player_num)
-	if event.is_action_pressed(player_action.B):
+	if Input.is_action_just_pressed(get_player_input().B):
 		current_player_num = 0
-		player_playing.emit(false)
+		player_playing.emit(0)
 		end_interaction()

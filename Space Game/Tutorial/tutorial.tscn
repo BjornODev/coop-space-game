@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Space Game/Tutorial/tutorial.gd" id="1_tutorial"]
+[ext_resource type="PackedScene" path="res://Space Game/Tutorial/NPC/npc.tscn" id="2_npc"]
+[ext_resource type="PackedScene" path="res://Space Game/Tutorial/UI/tutorial_hud.tscn" id="3_hud"]
+
+[node name="Tutorial" type="Node"]
+script = ExtResource("1_tutorial")
+npc_scene = ExtResource("2_npc")
+hud_scene = ExtResource("3_hud")

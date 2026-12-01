@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Space Game/Tutorial/UI/skip_tutorial_toggle.gd" id="1_toggle"]
+[ext_resource type="Script" path="res://Framework/Player Select Screen/ui_elements/player_cursor_custom_mouse_area_collider.gd" id="2_collider"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_toggle"]
+size = Vector2(260, 60)
+
+[node name="SkipTutorialToggle" type="Control"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -84.0
+offset_right = 284.0
+offset_bottom = -24.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("1_toggle")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1, 0.12, 0.16, 0.85)
+
+[node name="Box" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 46.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.85, 0.88, 0.92, 1)
+
+[node name="Check" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 26.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.2, 1, 0.5, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_right = 256.0
+offset_bottom = 60.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Skip tutorial"
+vertical_alignment = 1
+
+[node name="ClickArea" type="Area2D" parent="." node_paths=PackedStringArray("parent_button")]
+position = Vector2(130, 30)
+collision_layer = 32768
+collision_mask = 16384
+script = ExtResource("2_collider")
+parent_button = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("RectangleShape2D_toggle")
+
+[connection signal="area_entered" from="ClickArea" to="." method="_on_area_entered"]
+[connection signal="area_exited" from="ClickArea" to="." method="_on_area_exited"]

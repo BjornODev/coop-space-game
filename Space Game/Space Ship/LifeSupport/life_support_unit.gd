@@ -50,6 +50,14 @@ func _process(delta: float) -> void:
 func is_oxygen_failing() -> bool:
 	return installed_filter.is_empty() or ShipItems.get_filter_dirtiness(installed_filter) >= 1.0
 
+## The slot filters are taken out of and put into.
+func get_filter_slot() -> FilterSlot:
+	return _filter_slot
+
+## How clogged the installed filter is, from 0 to 1. 1 when no filter is installed.
+func get_installed_dirtiness() -> float:
+	return ShipItems.get_filter_dirtiness(installed_filter) if not installed_filter.is_empty() else 1.0
+
 ## Where alert arrows point while oxygen is failing.
 func get_alert_position() -> Vector2:
 	return global_position

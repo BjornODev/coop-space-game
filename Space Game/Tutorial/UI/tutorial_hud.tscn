@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Space Game/Tutorial/UI/tutorial_hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://Space Game/Space Ship/Malfunctions/HUD/alert_arrow.tscn" id="2_arrow"]
+[ext_resource type="Theme" uid="uid://w7mhbu37d037" path="res://Space Game/Space Ship/Bridge/Theme/bridge_theme.tres" id="3_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05, 0.08, 0.14, 0.9)
+border_width_bottom = 3
+border_color = Color(1, 0.75, 0.2, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tasks"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.05, 0.08, 0.14, 0.8)
+border_width_left = 3
+border_color = Color(0.35, 1, 0.55, 1)
+
+[node name="TutorialHud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+arrow_scene = ExtResource("2_arrow")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+theme = ExtResource("3_theme")
+
+[node name="Arrows" type="Node2D" parent="Root"]
+
+[node name="Banner" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="Content" type="VBoxContainer" parent="Root/Banner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="SpeakerLabel" type="Label" parent="Root/Banner/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.2, 1)
+theme_override_font_sizes/font_size = 14
+text = "PA"
+
+[node name="TextLabel" type="Label" parent="Root/Banner/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Line"
+autowrap_mode = 3
+
+[node name="Tasks" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 252.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tasks")
+
+[node name="Content" type="VBoxContainer" parent="Root/Tasks"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="Root/Tasks/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 1, 0.55, 1)
+theme_override_font_sizes/font_size = 16
+text = "Station"
+
+[node name="List" type="VBoxContainer" parent="Root/Tasks/Content"]
+layout_mode = 2
+mouse_filter = 2

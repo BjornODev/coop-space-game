@@ -77,6 +77,8 @@ func _on_interaction_started(_player: Player) -> void:
 func _on_interaction_ended(_player: Player) -> void:
 	if is_instance_valid(simulation):
 		simulation.clear_pilot_input()
+	# leaving while still holding boost or reverse never sends the release, so stop burning fuel here
+	requesting_boost.emit(false)
 	_steer_prompt.set_active(false)
 	_view_prompt.set_active(false)
 	_show_details_for(null)

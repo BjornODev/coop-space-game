@@ -7,6 +7,7 @@ const STATUS_FILTER: String = "filter"
 const STATUS_EXTINGUISHER: String = "extinguisher"
 const STATUS_HULL_PLATE: String = "hull_plate"
 const STATUS_UNREFINED: String = "unrefined"
+const STATUS_CAPSULE: String = "capsule"
 
 const FILTER_CLEAN_TEXTURE: Texture2D = preload("res://Space Game/Space Ship/Items/filter_clean_texture.tres")
 const FILTER_DIRTY_TEXTURE: Texture2D = preload("res://Space Game/Space Ship/Items/filter_dirty_texture.tres")

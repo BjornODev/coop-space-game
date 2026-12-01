@@ -24,6 +24,9 @@ const PAUSE_MENU = preload("res://Space Game/Pause/pause_menu.tscn")
 @onready var fire_system: FireSystem = $Malfunctions/FireSystem
 @onready var malfunction_manager: MalfunctionManager = $Malfunctions/MalfunctionManager
 @onready var malfunction_director: MalfunctionDirector = $Malfunctions/MalfunctionDirector
+@onready var hull_breaches: HullBreachSystem = $Malfunctions/HullBreachSystem
+## Teaches the stations on a first run. Only exists on the full ship.
+@onready var tutorial: Tutorial = $Tutorial
 ## Counts down to the destination. Its time limit is set in start().
 @onready var level_timer: LevelTimer = $LevelTimer
 
@@ -68,6 +71,8 @@ func start(player_count: int, joined_players: Array[bool], zoom_matching) -> voi
 	# set first, since the HUDs made below size themselves by it
 	number_of_players = player_count
 	var stored_players = []
+	var tutorial_players: Array[Player] = []
+	var tutorial_viewports: Array[Viewport] = []
 
 	# player number comes from joined_players index so each player keeps the controls they joined with
 	for i in joined_players.size():
@@ -93,14 +98,38 @@ func start(player_count: int, joined_players: Array[bool], zoom_matching) -> voi
 		stored_players[i].set_camera(camera)
 		screen_shake.add_camera(camera)
 		_add_guide_hud(stored_players[i], camera)
+		tutorial_players.append(stored_players[i])
+		tutorial_viewports.append(camera.get_viewport())
 		if malfunction_manager != null:
 			_add_hud(stored_players[i], camera)
 
 	_add_pause_menu(joined_players)
 	if malfunction_director != null:
 		malfunction_director.player_count = player_count
-	level_timer.start_level(player_count)
 	MusicManager.start_level_music()
+	if tutorial == null:
+		level_timer.start_level(player_count)
+		return
+	# a tutorial run keeps meters, the director, breaches from hits and the level timer off until it hands the ship over
+	var run_tutorial: bool = TutorialSave.should_run_tutorial()
+	if run_tutorial:
+		_set_real_run_active(false)
+	tutorial.real_run_started.connect(_start_real_run.bind(player_count), CONNECT_ONE_SHOT)
+	tutorial.begin(tutorial_players, tutorial_viewports, _get_hud_scale(), run_tutorial)
+
+## Turns meters, the director and breaches from asteroid hits on or off.
+func _set_real_run_active(active: bool) -> void:
+	if malfunction_manager != null:
+		malfunction_manager.meters_frozen = not active
+	if malfunction_director != null:
+		malfunction_director.set_enabled(active)
+	if hull_breaches != null:
+		hull_breaches.hits_open_breaches = active
+
+## The tutorial handed the ship over (or was skipped): everything that can end the run starts now.
+func _start_real_run(player_count: int) -> void:
+	_set_real_run_active(true)
+	level_timer.start_level(player_count)
 
 func toggle_boosting(attempting_boost : bool = true) -> void:
 	if not attempting_boost:
@@ -158,9 +187,12 @@ func _apply_layout() -> void:
 		return
 	_remove_node(full_layout)
 	_remove_node(malfunctions)
+	_remove_node(tutorial)
 	fire_system = null
 	malfunction_manager = null
 	malfunction_director = null
+	hull_breaches = null
+	tutorial = null
 	var markers: Node = simple_layout.get_node("StationMarkers")
 	bridge.global_position = (markers.get_node("Bridge") as Node2D).global_position
 	sorting_unit.global_position = (markers.get_node("SortingUnit") as Node2D).global_position

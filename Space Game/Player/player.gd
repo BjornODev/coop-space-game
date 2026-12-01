@@ -46,6 +46,9 @@ const PLAYER_TINTS: Array[Color] = [
 
 var player_number: int = 1
 
+## Inputs that stand in for CoopInput for player numbers it doesn't know, like the tutorial crew's virtual controllers.
+static var _input_overrides: Dictionary[int, PlayerInput] = {}
+
 ## The ship's fire. Set by the game. Slows players on burning tiles and takes extinguisher spray.
 var fire_system: FireSystem = null
 
@@ -88,7 +91,7 @@ func _physics_process(delta: float) -> void:
 		_move_camera_toward(current_interaction.get_focus_position(), _base_zoom * current_interaction.zoom_multiplier, delta)
 		return
 
-	var input: PlayerInput = CoopInput.get_player(player_number)
+	var input: PlayerInput = get_input()
 	var direction: Vector2 = Input.get_vector(input.LEFT, input.RIGHT, input.UP, input.DOWN)
 
 	# speeds up toward the input direction, or slows to a stop when there's no input
@@ -130,10 +133,34 @@ func _physics_process(delta: float) -> void:
 ## Sets which controls this player uses and picks their sprite.
 func set_player_num(player_num: int) -> void:
 	player_number = player_num
+	set_suit_tint(PLAYER_TINTS[(player_num - 1) % PLAYER_TINTS.size()])
+
+## Tints the white parts of the suit.
+func set_suit_tint(tint: Color) -> void:
 	# player_tint.gdshader applies this to the suit only; the material is local to each player instance
-	var tint: Color = PLAYER_TINTS[(player_num - 1) % PLAYER_TINTS.size()]
 	sprite.material.set_shader_parameter("tint", tint)
 	legs_sprite.material.set_shader_parameter("tint", tint)
+
+## The inputs this character is controlled by. Stations read the interacting character's buttons through this.
+func get_input() -> PlayerInput:
+	return get_input_for(player_number)
+
+## False for characters the game controls, like the tutorial crew.
+func is_controlled_by_player() -> bool:
+	return true
+
+## Inputs for player_number: a registered override if there is one, otherwise the player's CoopInput.
+static func get_input_for(number: int) -> PlayerInput:
+	if _input_overrides.has(number):
+		return _input_overrides[number]
+	return CoopInput.get_player(number)
+
+## Makes get_input_for(number) return input. Pass null to remove the override.
+static func set_input_override(number: int, input: PlayerInput) -> void:
+	if input == null:
+		_input_overrides.erase(number)
+	else:
+		_input_overrides[number] = input
 
 ## Gives this player the camera for their slice of the screen. Its current zoom becomes the normal zoom.
 func set_camera(new_camera: Camera2D) -> void:

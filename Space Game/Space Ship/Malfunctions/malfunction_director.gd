@@ -38,6 +38,9 @@ signal malfunction_started(type: Malfunction.Type)
 ## A type that is already active has its weight multiplied by this, so repeats are less likely but still possible.
 @export_range(0.0, 1.0) var already_active_weight_multiplier: float = 0.35
 
+## While false, the director starts nothing and its timer doesn't run. The tutorial keeps it off until the crew is on their own.
+@export var enabled: bool = true
+
 ## Number of players this run. Set by the game.
 var player_count: int = 1
 
@@ -47,12 +50,20 @@ func _ready() -> void:
 	_time_left = first_malfunction_delay
 
 func _process(delta: float) -> void:
+	if not enabled:
+		return
 	_time_left -= delta
 	if _time_left > 0.0:
 		return
 	_time_left = get_current_interval() * (1.0 + randf_range(-interval_randomness, interval_randomness))
 	if get_active_count() < get_max_active():
 		start_random_malfunction()
+
+## Turns the director on or off. Turning it on starts the wait for the first malfunction over.
+func set_enabled(on: bool) -> void:
+	if on and not enabled:
+		_time_left = first_malfunction_delay
+	enabled = on
 
 ## How far along the trip the ship is, from 0 at planet A to 1 at planet B.
 func get_progress() -> float:

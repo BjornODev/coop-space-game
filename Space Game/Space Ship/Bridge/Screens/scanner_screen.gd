@@ -92,6 +92,14 @@ func _interaction_process(_player: Player, delta: float) -> void:
 func get_scan_target() -> BridgeAsteroid:
 	return _target
 
+## Square center relative to the radar center, in radar pixels.
+func get_square_offset() -> Vector2:
+	return _square_offset
+
+## The radar the square moves over.
+func get_radar() -> RadarDisplay:
+	return _radar
+
 ## Picks the unscanned asteroid under the square nearest its center, and updates the square state to match.
 func _update_target() -> void:
 	var half: Vector2 = Vector2.ONE * square_size * 0.5

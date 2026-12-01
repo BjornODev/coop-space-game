@@ -15,6 +15,8 @@ signal asteroid_scanned(asteroid: BridgeAsteroid)
 signal asteroid_removed(asteroid: BridgeAsteroid)
 ## Emitted when the nozzle captures an asteroid. data is a processing item: {"Texture", "Status", "Purity"}.
 signal asteroid_harvested(data: Dictionary)
+## Emitted when the ship passes within waypoint_radius of the active waypoint. The waypoint is cleared first.
+signal waypoint_reached(position: Vector2)
 
 @export_group("Route")
 ## Where the ship starts.
@@ -148,6 +150,9 @@ var _clusters: Array[BridgeAsteroidCluster] = []
 ## Asteroids the ship is touching right now, so asteroid_hit only fires when contact starts.
 var _touching: Dictionary[BridgeAsteroid, bool] = {}
 var _has_arrived: bool = false
+var _waypoint_active: bool = false
+var _waypoint_position: Vector2 = Vector2.ZERO
+var _waypoint_radius: float = 0.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func _ready() -> void:
@@ -174,6 +179,7 @@ func _physics_process(delta: float) -> void:
 	_capture_touching_asteroids(nozzle)
 	_check_collisions()
 	_check_arrival()
+	_check_waypoint()
 
 ## Puts the ship back just outside planet A, at rest and facing planet B, resets the arm, and scatters a new set of asteroids.
 func start_run() -> void:
@@ -258,6 +264,45 @@ func get_arm_direction() -> Vector2:
 ## Position of the nozzle tip in simulation space.
 func get_nozzle_position() -> Vector2:
 	return get_arm_mount_position() + get_arm_direction() * arm_length
+
+## Swing input from the harvester, from -1 to 1.
+func get_arm_swing_input() -> float:
+	return _arm_swing_input
+
+## Extend input from the harvester, from -1 (retract) to 1 (extend).
+func get_arm_extend_input() -> float:
+	return _arm_extend_input
+
+## Turn input from the pilot, from -1 (left) to 1 (right).
+func get_turn_input() -> float:
+	return _turn_input
+
+#region Waypoint
+
+## Shows a waypoint on the route view and radar at position. Flying within radius of it emits waypoint_reached.
+func set_waypoint(position: Vector2, radius: float) -> void:
+	_waypoint_position = position
+	_waypoint_radius = radius
+	_waypoint_active = true
+
+func clear_waypoint() -> void:
+	_waypoint_active = false
+
+func has_waypoint() -> bool:
+	return _waypoint_active
+
+func get_waypoint_position() -> Vector2:
+	return _waypoint_position
+
+func get_waypoint_radius() -> float:
+	return _waypoint_radius
+
+func _check_waypoint() -> void:
+	if _waypoint_active and ship_position.distance_to(_waypoint_position) <= _waypoint_radius + ship_radius:
+		_waypoint_active = false
+		waypoint_reached.emit(_waypoint_position)
+
+#endregion
 
 func is_suction_active() -> bool:
 	return _suction_input

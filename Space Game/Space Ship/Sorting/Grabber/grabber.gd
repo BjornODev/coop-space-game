@@ -35,7 +35,7 @@ func _physics_process(delta: float) -> void:
 		#instructions.toggle_instructions(null)
 		return
 	
-	var player_action = CoopInput.get_player(player_number)
+	var player_action = Player.get_input_for(player_number)
 	#instructions.toggle_instructions(player_action)
 	
 	if Input.is_action_pressed(player_action.UP):
@@ -61,7 +61,7 @@ func call_grabber_controls(delta : float) -> void:
 	if not player_number:
 		return
 	
-	var player_action = CoopInput.get_player(player_number)
+	var player_action = Player.get_input_for(player_number)
 	
 	# toggle grab
 	if Input.is_action_just_pressed(player_action.A):

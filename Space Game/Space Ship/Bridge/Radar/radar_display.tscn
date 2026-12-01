@@ -51,5 +51,10 @@ default_color = Color(1, 1, 1, 0.5)
 
 [node name="SuctionArmView" parent="." instance=ExtResource("4_arm")]
 
+[node name="WaypointMarker" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.2, 1, 0.4, 0.8)
+polygon = PackedVector2Array(0, -0.5, 0.5, 0, 0, 0.5, -0.5, 0)
+
 [node name="ShipMarker" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(0, -0.5, 0.4, 0.5, -0.4, 0.5)

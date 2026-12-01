@@ -29,18 +29,25 @@ class_name RadarDisplay extends Control
 ## Planet colors, matching the route view.
 @export var planet_a_color: Color = Color(0.0, 1.0, 1.0)
 @export var planet_b_color: Color = Color(1.0, 0.0, 1.0)
+## Color of the waypoint marker, shown while the simulation has a waypoint in range.
+@export var waypoint_color: Color = Color(0.2, 1.0, 0.4)
+## The waypoint marker never gets smaller than this many pixels across.
+@export var min_waypoint_size: float = 10.0
 
 @onready var _planet_layer: Control = $Planets
 @onready var _blip_layer: Control = $Blips
 @onready var _velocity_line: Line2D = $VelocityLine
 @onready var _ship_marker: Polygon2D = $ShipMarker
 @onready var _arm_view: SuctionArmView = $SuctionArmView
+@onready var _waypoint_marker: Polygon2D = $WaypointMarker
 
 var _simulation: SpaceSimulation = null
 var _blips: Dictionary[BridgeAsteroid, RadarBlip] = {}
 
 func _ready() -> void:
 	_planet_layer.draw.connect(_draw_planets)
+	_waypoint_marker.color = waypoint_color
+	_waypoint_marker.visible = false
 
 func _process(_delta: float) -> void:
 	if _simulation == null:
@@ -49,6 +56,7 @@ func _process(_delta: float) -> void:
 	_update_ship_marker()
 	_update_arm()
 	_update_blips()
+	_update_waypoint()
 
 ## Sets which simulation this radar shows.
 func set_simulation(simulation: SpaceSimulation) -> void:
@@ -141,6 +149,15 @@ func _update_blips() -> void:
 			_blips[asteroid] = blip
 		blip.position = world_to_radar(asteroid.position)
 		blip.show_asteroid(asteroid, get_blip_radius_px(asteroid), palette.get_color(asteroid), show_scan_details)
+
+## Shows the waypoint at its true position and size while it is on the radar.
+func _update_waypoint() -> void:
+	var marker_size: float = maxf(_simulation.get_waypoint_radius() * get_pixels_per_unit() * 2.0, min_waypoint_size)
+	var center: Vector2 = world_to_radar(_simulation.get_waypoint_position())
+	_waypoint_marker.visible = _simulation.has_waypoint() and Rect2(Vector2.ZERO, size).grow(marker_size * 0.5).has_point(center)
+	if _waypoint_marker.visible:
+		_waypoint_marker.position = center
+		_waypoint_marker.scale = Vector2.ONE * marker_size
 
 func _on_asteroid_removed(asteroid: BridgeAsteroid) -> void:
 	var blip: RadarBlip = _blips.get(asteroid)

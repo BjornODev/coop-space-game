@@ -56,6 +56,10 @@ signal mission_failed(type: Malfunction.Type)
 @export var comms_name: String = "Comms"
 @export var hull_name: String = "Hull"
 
+## While true, meters neither fill nor drain, nothing fails, and no countdowns are shown. Alerts still work.
+## The tutorial turns this on until the crew is on their own.
+var meters_frozen: bool = false
+
 var _meters: Dictionary[Malfunction.Type, float] = {}
 var _failed: bool = false
 ## Predicted seconds until the fire meter fills, counting spread. Kept between predictions so it isn't redone
@@ -70,6 +74,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if _failed:
+		return
+	if meters_frozen:
+		_push_countdowns()
 		return
 	for type: Malfunction.Type in Malfunction.ALL_TYPES:
 		var count: int = get_active_count(type)
@@ -116,6 +123,8 @@ func is_active(type: Malfunction.Type) -> bool:
 ## Seconds until the meter is full if nobody fixes anything, or INF while it isn't filling.
 ## Fire counts on the fire spreading. The others fill at a steady rate, since they don't grow by themselves.
 func get_time_until_full(type: Malfunction.Type) -> float:
+	if meters_frozen:
+		return INF
 	if type == Malfunction.Type.FIRE and fire_system != null:
 		return _fire_time_until_full if get_active_count(type) > 0 else INF
 	var rate: float = get_fill_per_instance(type) * get_active_count(type)

@@ -183,6 +183,12 @@ func get_burning_room_count() -> int:
 		rooms[_cell_rooms.get(cell)] = true
 	return rooms.size()
 
+## Every cell currently on fire.
+func get_burning_cells() -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	cells.assign(_burning.keys())
+	return cells
+
 ## One point per room on fire: the burning tile in that room nearest to viewer_position.
 func get_alert_positions(viewer_position: Vector2) -> Array[Vector2]:
 	var nearest: Dictionary[ShipRoom, Vector2] = {}

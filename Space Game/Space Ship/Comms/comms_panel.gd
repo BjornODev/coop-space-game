@@ -110,6 +110,16 @@ func get_alert_position() -> Vector2:
 func set_countdown_text(text: String) -> void:
 	_countdown_label.text = text
 
+## The input the code expects next, or -1 when nothing is pending.
+func get_next_code_input() -> int:
+	if _pending_count <= 0 or _code.is_empty() or _entered >= _code.size():
+		return -1
+	return _code[_entered]
+
+## The action name in input for code_input.
+func get_action_for(input: PlayerInput, code_input: CodeInput) -> String:
+	return _get_action(input, code_input)
+
 #region Interactable hooks
 
 func _on_interaction_started(_player: Player) -> void:

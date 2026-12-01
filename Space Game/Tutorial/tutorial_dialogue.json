@@ -1,0 +1,270 @@
+{
+	"pa_speaker": "OmniHaul Ship PA",
+	"crew": {
+		"pilot": { "name": "Juno", "role": "Pilot" },
+		"processor": { "name": "Bram", "role": "Processor" },
+		"engineer": { "name": "Ines", "role": "Engineer" }
+	},
+	"pa": {
+		"welcome": [
+			"Good morning, valued trainees, and welcome aboard the OmniHaul freighter on its run from planet A to planet B!",
+			"Our veteran crew will now hand every station over to you. Please absorb their decades of experience in the next few minutes.",
+			"Remember: at OmniHaul, you are not just staff. You are line items."
+		],
+		"skip_welcome": [
+			"Welcome back to OmniHaul! Your training is on file, so the crew is yours. Fly to planet B, keep the ship in one piece, and smile. Smiling is mandatory."
+		],
+		"first_malfunction": [
+			"Exciting news! You have discovered your first malfunction.",
+			"Each kind of malfunction has a failure meter. Leave it broken and the meter fills. A full meter ends the mission, and your employment.",
+			"Colored arrows on the edge of your screen point to anything broken. Follow the arrows. The arrows are your friends.",
+			"For training purposes, meters are paused today. OmniHaul cares. Briefly."
+		],
+		"crew_to_forge": [
+			"Fantastic work, trainees! The veteran crew will now gather in the forge for their well earned exit interview."
+		],
+		"blowout": [
+			"Attention: the ship has struck an asteroid. A hull breach has opened in the forge.",
+			"OmniHaul regrets to announce that the veteran crew has left the company. And the ship.",
+			"Their positions are now yours. Congratulations on your promotion! There is no raise.",
+			"Failure meters and the malfunction schedule are now active. The countdown to planet B has started. Good luck!"
+		],
+		"patch": [
+			"Let's patch that breach before it fills the hull meter. Grab the hull plate you forged, it should be in or near the forge.",
+			"Carry the plate to the breach and hold A on it until the patch is done. Please do not stand too close. Replacing you is paperwork."
+		],
+		"patch_reminder": [
+			"Reminder: the breach in the forge is still open. Hull plate in hand, hold A on the breach.",
+			"The breach would love some attention. A hull plate from the forge or storage will do."
+		],
+		"complete": [
+			"Breach patched! Training complete. Your certificate has been deducted from your first paycheck.",
+			"From here on, the ship is yours. Keep it fueled, keep it breathing, and keep it pointed at planet B."
+		]
+	},
+	"crew_lines": {
+		"pilot": {
+			"to_forge": ["That's the last of my stations. Heading to the forge for the meeting."],
+			"waiting": ["Forge meeting. Probably about the coffee budget."],
+			"blowout": ["Oh no. Oh no no no!"]
+		},
+		"processor": {
+			"to_forge": ["All my stations are yours now. I'll be in the forge."],
+			"waiting": ["Thirty years on this run. Finally, a break."],
+			"blowout": ["Hold on to something!"]
+		},
+		"engineer": {
+			"to_forge": ["That's everything I had. I'm off to the forge."],
+			"waiting": ["Funny, I never noticed how thin this wall looks."],
+			"blowout": ["Patch it with the plate! PATCH IT!"]
+		}
+	},
+	"steps": {
+		"scanner": {
+			"station": "Scanner",
+			"call": ["Trainees, please report to the bridge scanner, on the left side of the bridge. Pilot Juno is waiting, impatiently."],
+			"explain": [
+				"Welcome to the bridge. This is the scanner. It tells us which asteroids are worth catching.",
+				"Move the square over a blue blip and hold it there. When the scan finishes, the asteroid shows how much fuel it holds.",
+				"Bigger asteroids take longer to scan. Watch me."
+			],
+			"demo": ["See the bar fill up? Done. Now we know what that rock is worth."],
+			"ask": ["Your turn. Hop on the scanner and scan one asteroid."],
+			"actions": { "scan": "Scan one asteroid on the scanner" },
+			"remind": ["Use the scanner and park the square on a blue blip until the scan finishes."],
+			"handoff": ["Nice work. The scanner is all yours from now on."]
+		},
+		"harvesting": {
+			"station": "Harvesting",
+			"call": ["Next up: the harvesting screen, on the right side of the bridge. Please walk with purpose."],
+			"explain": [
+				"This screen runs the suction arm on the front of the ship.",
+				"Stick left and right swings the arm. Up extends it, down pulls it back in.",
+				"Hold A for suction. It pulls asteroids in the cone toward the nozzle, and anything touching the nozzle gets captured.",
+				"Captured rock goes straight down to the sorter. Here is how I do it."
+			],
+			"demo": ["Line it up, suction on, and... got it."],
+			"ask": ["Now you. Swing the arm, extend it, run the suction, and capture one asteroid."],
+			"actions": {
+				"swing": "Swing the arm left or right",
+				"extend": "Extend the arm",
+				"suction": "Hold A to run the suction",
+				"capture": "Capture one asteroid"
+			},
+			"remind": ["Use the harvesting screen. Aim the arm at a rock, extend it, and hold A."],
+			"handoff": ["Great catch. Harvesting is your job now."]
+		},
+		"sorting": {
+			"station": "Sorting",
+			"call": ["Please proceed to Sorting, where Processor Bram will teach you to push rocks around for money."],
+			"explain": [
+				"Captured asteroids land in this sorter. You drive the claw from the control panel.",
+				"A opens and closes the claw. Y switches between the narrow claw and the wide claw. Hold X to spin the prongs.",
+				"The ring around the claw scans any ore it passes over and shows its purity.",
+				"Good ore goes into the bottom tube to the refinery. Junk goes into the top tube, the trash. Watch."
+			],
+			"demo": ["Grab it, read the number, and push it into the right tube. Easy."],
+			"ask": ["Your turn. Open and close the claw, switch to the wide claw, spin the prongs, read an ore's purity, send one ore to refining, and one to the trash."],
+			"actions": {
+				"open_claw": "Open the claw (A)",
+				"close_claw": "Close the claw (A)",
+				"wide_claw": "Switch to the narrow claw and back to the wide claw (Y)",
+				"spin": "Spin the prongs (hold X)",
+				"read_purity": "Read an ore's purity with the scan ring",
+				"send_refining": "Send one ore to the refinery tube",
+				"send_trash": "Send one ore to the trash tube"
+			},
+			"remind": ["Still a few things left on the sorter. Check your list."],
+			"waiting": ["The sorter is empty. Someone go catch an asteroid on the harvesting screen."],
+			"handoff": ["You're a natural. Sorting is yours."]
+		},
+		"life_support": {
+			"station": "Life Support",
+			"call": ["Please visit Life Support, where Engineer Ines keeps the air breathable. Breathing is a company benefit."],
+			"explain": [
+				"This is life support. The filter clogs up over time, and when it's fully clogged the air goes bad.",
+				"To swap it: take the clogged filter out, put a clean one in, and drop the dirty one in the cleaning station.",
+				"Clean spares live in storage, and the cleaning station spits out clean filters too. Let me show you."
+			],
+			"demo": ["Dirty out, clean in, dirty filter into the cleaner. That's the whole job."],
+			"clog": ["And there it goes again. Clogged solid. This one's yours."],
+			"ask": ["Take out the clogged filter, install a clean filter from storage, and put the dirty one in the cleaning station."],
+			"actions": {
+				"remove_clogged": "Take out the clogged filter",
+				"install_clean": "Install a clean filter",
+				"clean_dirty": "Put the dirty filter in the cleaning station"
+			},
+			"remind": ["The filter's still waiting. Clean spares are on the filter shelf in storage."],
+			"handoff": ["Air smells better already. Life support is yours."]
+		},
+		"refinery": {
+			"station": "Refinery",
+			"call": ["Please report to the Refinery. Processor Bram is ready to discuss throughput."],
+			"explain": [
+				"Sorted ore comes out over there. Carry it to the refinery input to start refining it.",
+				"The two pumps set the speed. Use a pump to overclock it and the refinery runs faster.",
+				"But an overclocked pump runs hot. When the alarm flashes, back it off, or it breaks.",
+				"A broken pump slows everything down until someone stands at it and repairs it. Watch me."
+			],
+			"demo": ["Ore in, pump overclocked, and back off before it blows."],
+			"break": ["Uh oh, that pump just broke. Perfect timing, actually."],
+			"ask": ["Your turn. Put ore in the input, overclock a pump, repair the broken pump, and refine one ore all the way."],
+			"actions": {
+				"deposit": "Put an ore in the refinery input",
+				"overclock": "Overclock a pump",
+				"repair": "Repair the broken pump",
+				"refine": "Finish refining your ore"
+			},
+			"remind": ["Check the list. The refinery isn't finished with you yet."],
+			"waiting": ["No loose ore around. Someone run the sorter and send ore down the refinery tube."],
+			"handoff": ["The refinery is all yours. Keep those pumps happy."]
+		},
+		"fire": {
+			"station": "Fire",
+			"call": ["Attention: an electrical fire has been scheduled for your training. Please report to the fire. Calmly."],
+			"explain": [
+				"Electrical fire! They spread tile by tile if you leave them.",
+				"Grab an extinguisher from storage, face the flames, and hold A to spray.",
+				"Here, watch."
+			],
+			"demo": ["Spray at the base, sweep across. Out."],
+			"ignite": ["And there's another one. Your fire, your extinguisher."],
+			"ask": ["Grab an extinguisher from storage and put out every burning tile."],
+			"actions": {
+				"extinguisher": "Grab an extinguisher from storage",
+				"extinguish_all": "Put out every burning tile"
+			},
+			"remind": ["Extinguishers are on the shelf in storage. Face the fire and hold A."],
+			"handoff": ["Fire's out. Fires are your problem now."]
+		},
+		"capsule_filling": {
+			"station": "Capsule Filling",
+			"call": ["Please proceed to Capsule Filling. Engineer Ines has fetched some canisters from the engine room for you."],
+			"explain": [
+				"The engine burns fuel out of these canisters. Refined ore from the refinery gets pumped into them right here.",
+				"Bring a canister to this terminal and use it. It fills up from the refined ore stored in the refinery.",
+				"Empty canisters live in the engine room. Half used ones can be topped up too. I'll grab a couple and show you."
+			],
+			"demo": ["Canister in, fuel in. Done."],
+			"ask": ["Now you. Fill the empty canister, and top up the one that's partly full."],
+			"actions": {
+				"fill_empty": "Fill an empty canister",
+				"top_up": "Top up a partly filled canister"
+			},
+			"remind": ["Bring a canister to the filling terminal and use it."],
+			"waiting": ["The refinery is out of refined ore. Someone get ore into the refinery."],
+			"handoff": ["Perfect. Capsule filling is yours."]
+		},
+		"engine": {
+			"station": "Engine",
+			"call": ["Please report to the Engine room. Bring a filled canister if you have one. OmniHaul loves initiative."],
+			"explain": [
+				"This is the engine. It burns fuel from the canisters in these four slots whenever the pilot boosts.",
+				"When a canister runs dry, take it out and send it to Capsule Filling. Then load a filled one.",
+				"Here's how."
+			],
+			"demo": ["Out it comes, and back in it goes. Do the same with a full one."],
+			"waiting": ["No filled canisters around. Fill one at Capsule Filling first."],
+			"ask": ["Your turn. Take a used canister out of the engine, and load a filled one."],
+			"actions": {
+				"remove_used": "Take a used canister out of the engine",
+				"load_filled": "Load a filled canister into the engine"
+			},
+			"remind": ["Use an engine slot empty handed to take a canister out, or holding a filled one to load it."],
+			"handoff": ["The engine's yours. Keep it fed."]
+		},
+		"comms": {
+			"station": "Comms",
+			"call": ["Mission Control would like a word. Please report to the Comms panel."],
+			"explain": [
+				"Mission Control checks in now and then, and they get very upset if nobody answers.",
+				"Use the panel and enter the code it shows, in order. Get one wrong and you get a new code.",
+				"Here comes one now."
+			],
+			"demo": ["Code entered. Mission Control is happy. For now."],
+			"check_in": ["Another check-in. You answer this one."],
+			"ask": ["Answer the check-in at the comms panel."],
+			"actions": { "check_in": "Complete a check-in at the comms panel" },
+			"remind": ["Use the comms panel and enter the code in order."],
+			"handoff": ["Mission Control likes you. Comms is yours."]
+		},
+		"forge": {
+			"station": "Forge",
+			"call": ["Please report to the Forge for the final processing lesson. Bring an unrefined ore if you have one."],
+			"explain": [
+				"The forge turns any unrefined ore into a hull plate. Purity doesn't matter.",
+				"Hull plates patch hull breaches. Asteroid hits can punch holes in the ship, and a hole pulls things toward it.",
+				"Carry a plate to a breach and hold A on it to patch it. Watch me make one."
+			],
+			"demo": ["One ore in, one hull plate out."],
+			"ask": ["Your turn. Forge one hull plate from an unrefined ore. Leave the plate here by the forge."],
+			"actions": { "forge_plate": "Forge a hull plate from an unrefined ore" },
+			"remind": ["Bring any unrefined ore to the forge input."],
+			"waiting": ["No loose ore on the ship. Get the sorter sending ore to the refinery tube."],
+			"handoff": ["That plate stays right here. Forge is yours."]
+		},
+		"navigation": {
+			"station": "Navigation",
+			"call": ["Final stop: the Navigation screen at the front of the bridge. Pilot Juno will hand over the actual steering wheel."],
+			"explain": [
+				"This is navigation. The stick turns the ship. Hold A to boost, hold X for reverse thrust.",
+				"Boosting burns fuel from the engine, so don't hold it forever. The ship keeps drifting when you let go.",
+				"Y switches between the route map and the radar. The green diamond is a waypoint. Fly through it.",
+				"I'll take us through this first one."
+			],
+			"demo": ["And through the waypoint. Smooth."],
+			"ask": ["Your turn. Steer, boost, use reverse thrust, switch to the radar and back to the route map, and fly through the new waypoint."],
+			"actions": {
+				"steer": "Steer the ship",
+				"boost": "Boost (hold A)",
+				"reverse": "Use reverse thrust (hold X)",
+				"view_radar": "Switch to the radar view (Y)",
+				"view_route": "Switch back to the route view (Y)",
+				"waypoint": "Fly through the green waypoint"
+			},
+			"remind": ["Use the navigation screen. The waypoint is the green diamond."],
+			"waiting": ["The engine's bone dry. Someone fill a canister and load it, or we're not going anywhere."],
+			"handoff": ["She's all yours. Try not to scratch the paint."]
+		}
+	}
+}
