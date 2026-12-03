@@ -14,7 +14,7 @@ const PLAYER_SELECT_LAYOUT_PATH: NodePath = ^"CanvasLayer/Control"
 signal skip_changed(skip: bool)
 
 ## True once the crew has patched the blowout breach at the end of a tutorial.
-var completed: bool = false
+var completed: bool = true
 ## True while the "Skip tutorial" toggle is on. Only matters once completed is true.
 var skip_requested: bool = false
 

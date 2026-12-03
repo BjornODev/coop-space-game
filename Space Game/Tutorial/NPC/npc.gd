@@ -586,6 +586,6 @@ func _blowout_process(delta: float) -> void:
 	if (global_position - _blowout_target).dot(_blowout_outward) > blowout_remove_distance:
 		set_physics_process(false)
 		left_ship.emit(self)
-		queue_free()
+		#queue_free()
 
 #endregion
