@@ -5,20 +5,21 @@ class_name JobCapsuleFilling extends NpcJob
 func get_station_position() -> Vector2:
 	return tutorial.refining_unit.output_terminal.global_position
 
-func get_priority(npc: Npc) -> float:
-	if tutorial.refining_unit.refined_ore < tutorial.crew_min_refined_to_fill:
-		return 0.0
-	if tutorial.find_items(ShipItems.STATUS_CAPSULE, npc).filter(func(item: PhysicsItem) -> bool: return _get_purity(item.item) >= tutorial.crew_min_load_purity).size() >= tutorial.crew_filled_capsule_target:
-		return 0.0
-	return tutorial.crew_capsule_priority if find_capsule(npc, false) != null else 0.0
+## Never picked on its own. Filling canisters before the lesson would use up the refined ore and empty canisters
+## the players learn with, and the station is the players' after it, so the engineer only fills one to demonstrate.
+func get_priority(_npc: Npc) -> float:
+	return 0.0
 
 func run(npc: Npc) -> void:
 	var capsule: PhysicsItem = find_capsule(npc, false)
 	if capsule != null:
 		await fill(npc, capsule)
 
+## Fills an empty canister, so the partly full one stays for the players.
 func demo(npc: Npc) -> bool:
-	var capsule: PhysicsItem = find_capsule(npc, false)
+	var capsule: PhysicsItem = find_capsule(npc, true)
+	if capsule == null:
+		capsule = find_capsule(npc, false)
 	return capsule != null and await fill(npc, capsule)
 
 ## Carries capsule to the filling terminal, fills it, and sets it down there. Returns true if it gained fuel.

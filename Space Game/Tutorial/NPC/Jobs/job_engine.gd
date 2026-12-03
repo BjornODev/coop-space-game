@@ -5,10 +5,10 @@ class_name JobEngine extends NpcJob
 func get_station_position() -> Vector2:
 	return tutorial.engine_unit.global_position
 
-func get_priority(npc: Npc) -> float:
-	if _find_filled(npc) == null:
-		return 0.0
-	return tutorial.crew_engine_priority if find_slot_to_service() != null else 0.0
+## Never picked on its own. The ship sits still until the navigation lesson, so the engine burns no fuel, and
+## swapping canisters early would load the filled ones the players need for the engine lesson.
+func get_priority(_npc: Npc) -> float:
+	return 0.0
 
 func run(npc: Npc) -> void:
 	var slot: Interactable = find_slot_to_service()

@@ -140,18 +140,15 @@ const CREW_IDS: Array[String] = ["pilot", "processor", "engineer"]
 @export var crew_sorter_lesson_reserve: int = 3
 ## The pilot harvests while the sorter has fewer ores than this.
 @export var crew_sorter_ore_target: int = 6
-## Loose unrefined ore the crew leaves alone while the refinery or forge lesson is still coming.
-@export var crew_loose_ore_reserve: int = 2
+## Loose unrefined ore the crew leaves alone for each of the refinery and forge lessons still to come: one for the
+## demonstration and one for the players.
+@export var crew_ore_per_lesson: int = 2
 ## Ore below this purity goes in the trash tube.
 @export var crew_trash_purity_below: float = 25.0
 ## The processor forges plates while there are fewer loose ones than this.
 @export var crew_min_hull_plates: int = 2
-## Refined ore needed before the engineer fills a canister.
-@export var crew_min_refined_to_fill: int = 20
 ## Canisters with at least this much fuel count as filled.
 @export var crew_min_load_purity: int = 40
-## The engineer stops filling once this many filled canisters are lying around.
-@export var crew_filled_capsule_target: int = 1
 ## Engine canisters below this much fuel get swapped.
 @export var crew_swap_fuel_below: int = 10
 
@@ -163,10 +160,7 @@ const CREW_IDS: Array[String] = ["pilot", "processor", "engineer"]
 @export var crew_refinery_priority: float = 2.0
 @export var crew_pump_repair_priority: float = 6.0
 @export var crew_forge_priority: float = 1.0
-@export var crew_life_support_priority: float = 6.0
 @export var crew_fire_priority: float = 8.0
-@export var crew_capsule_priority: float = 2.0
-@export var crew_engine_priority: float = 4.0
 @export var crew_comms_priority: float = 5.0
 
 @export_group("Crew Timing")
@@ -241,6 +235,9 @@ var _huds: Array[TutorialHud] = []
 var _crew: Dictionary[String, Npc] = {}
 var _items: Dictionary[PhysicsItem, bool] = {}
 var _claims: Dictionary[PhysicsItem, Npc] = {}
+## Items a player has carried and set down. The crew never take these, so nothing a player is working with
+## disappears from under them.
+var _player_items: Dictionary[PhysicsItem, bool] = {}
 var _finished_steps: Dictionary[StringName, bool] = {}
 var _pa_serial: int = 0
 var _say_serials: Dictionary[Npc, int] = {}
@@ -920,6 +917,8 @@ func _on_node_added(node: Node) -> void:
 	if item == null or _items.has(item):
 		return
 	_items[item] = true
+	if _was_dropped_by_player(item):
+		_player_items[item] = true
 	# items that get moved to a new parent leave and enter the tree again, so connect only once
 	var on_exited: Callable = _on_item_exited.bind(item)
 	if not item.tree_exited.is_connected(on_exited):
@@ -928,8 +927,18 @@ func _on_node_added(node: Node) -> void:
 func _on_item_exited(item: PhysicsItem) -> void:
 	_items.erase(item)
 	_claims.erase(item)
+	# moving to a new parent also leaves the tree, so only forget player items that are gone for good
+	if not is_instance_valid(item) or item.is_queued_for_deletion():
+		_player_items.erase(item)
 
-## Loose items on the ship (not in the sorter) with status, leaving out ones another crew member is going for.
+## True if item was just dropped by a player: a player's drop lands under that player's item manager.
+func _was_dropped_by_player(item: PhysicsItem) -> bool:
+	var holder: Node = item.get_parent()
+	var player: Player = holder.get_parent() as Player if holder != null else null
+	return player != null and player.is_controlled_by_player() and holder == player.item_manager
+
+## Loose items on the ship (not in the sorter) with status. For a crew member (npc not null), leaves out items
+## another crew member is going for and items a player set down.
 func find_items(status: String, npc: Npc) -> Array[PhysicsItem]:
 	var found: Array[PhysicsItem] = []
 	var viewport: Viewport = get_viewport()
@@ -940,6 +949,8 @@ func find_items(status: String, npc: Npc) -> Array[PhysicsItem]:
 			continue
 		var claimer: Npc = _claims.get(item)
 		if claimer != null and claimer != npc and is_instance_valid(claimer):
+			continue
+		if npc != null and _player_items.has(item):
 			continue
 		found.append(item)
 	return found
@@ -969,9 +980,11 @@ func get_sorter_reserve() -> int:
 
 ## Loose ore the crew leaves alone for lessons still coming.
 func get_loose_ore_reserve(_station: StringName) -> int:
-	if _finished_steps.has(&"refinery") and _finished_steps.has(&"forge"):
-		return 0
-	return crew_loose_ore_reserve
+	var reserve: int = 0
+	for step: StringName in [&"refinery", &"forge"]:
+		if not _finished_steps.has(step):
+			reserve += crew_ore_per_lesson
+	return reserve
 
 ## Marks item as taken by npc so other crew members leave it alone. A null npc clears the claim.
 func claim(item: PhysicsItem, npc: Npc) -> void:

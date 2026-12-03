@@ -5,16 +5,9 @@ class_name JobLifeSupport extends NpcJob
 func get_station_position() -> Vector2:
 	return tutorial.life_support.get_filter_slot().global_position
 
-func get_priority(npc: Npc) -> float:
-	var slot: FilterSlot = tutorial.life_support.get_filter_slot()
-	if slot.is_interacting():
-		return 0.0
-	if npc.is_holding(ShipItems.STATUS_FILTER):
-		return tutorial.crew_life_support_priority
-	if not slot.has_filter:
-		return tutorial.crew_life_support_priority if _find_clean_filter(npc) != null else 0.0
-	if tutorial.life_support.get_installed_dirtiness() >= tutorial.life_support.dirty_threshold:
-		return tutorial.crew_life_support_priority
+## Never picked on its own. Meters stay frozen until the tutorial ends, so a dirty filter does no harm, and
+## swapping early would use up the clean spares the players need for the life support lesson.
+func get_priority(_npc: Npc) -> float:
 	return 0.0
 
 func run(npc: Npc) -> void:
